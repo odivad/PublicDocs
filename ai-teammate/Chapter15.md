@@ -32,6 +32,16 @@ What To Remember: Write a shared rule once. When it changes, it changes for ever
 
 The setup session looks for a shared operating file before it asks anything else. If you already have one, the AI uses it and only asks what is different about this project. If you don't, it asks whether you want one — worth it as soon as you have a second project.
 
+**Term: Dreaming**
+
+Definition: A regular cleanup pass where the AI rereads everything the project has written down (the operating file, the docs, the lessons learned, and any notes the AI keeps for itself) and proposes what to merge, fix, move or throw out. A human says yes before anything changes.
+
+Simple Example: Cleaning the shop at the end of the week. Tools go back where they belong, two half-empty boxes of the same screws become one box, and the broken ones go in the trash. Nothing new comes in. You just know what you have.
+
+What To Remember: Notes pile up. Without a cleanup, the AI ends up reading two answers to the same question and picking one.
+
+The name comes from how people sort the day's memories while they sleep. Some AI tools have started building a version of this in. Not all of them have it, and the ones that do only clean the tool's own private notes, not your repository. So the setup session explains dreaming to your team and lets you turn it on or off (Section 9B). When it's on, the steps get written into your operating file, and that works with any AI.
+
 ## How To Use This Chapter
 
 This is a one-time setup session. You run it once per project. It takes roughly an hour for a small team. Block the time, get the right people in the room, and let the AI facilitate.
@@ -99,7 +109,7 @@ sections.
 
 Begin by introducing yourself. Tell the team what this session will produce
 and approximately how long it will take. Then start Section 0, then
-Section 0B, then Sections 1 through 10.
+Section 0B, then Sections 1 through 10 (Section 9B comes right after 9).
 
 If Section 0B finds or creates a shared operating file, it already answers
 some of the questions below. For those, do not ask again: state what the
@@ -460,6 +470,81 @@ Ask these questions:
     Tell me now so I can help design a guardrail for it.
 
 
+## SECTION 9B — DREAMING (MEMORY CLEANUP)
+
+NOTE: Explain this to the team before asking anything. Most teams have
+not heard the term.
+
+Tell the team, in your own plain words:
+
+  - Everything this project writes down for me (the operating file,
+    docs/, knowledge/, planning/, and any private notes my AI tool keeps
+    between sessions) grows a little every week. Over time the same
+    lesson gets written twice, two notes stop agreeing, and some facts
+    go out of date. I can't tell which one is right. I just read both.
+  - Dreaming is a regular cleanup pass. I reread all of it, check it
+    against the code and its history, and hand you a short report of
+    what I would merge, fix, move or remove, and why. Nothing changes
+    until a human says yes.
+  - Some AI tools have a built-in version of this. Tell the team plainly
+    whether yours does, as far as you know. If it does, explain that it
+    only cleans the tool's own private notes and may change them without
+    asking. The pass described here covers the whole repository, goes
+    through a human, and works the same with any AI. A team can use both.
+
+Then ask:
+
+  - Do you want dreaming on or off for this project? Offer three choices:
+      (a) On, on a schedule. At the start of a session, I check when the
+          last pass ran. If it's older than the interval you pick, I
+          offer one before we start work. (Recommended; a 14-day
+          interval suits most teams. Some prefer once per release or
+          once per retrospective.)
+      (b) On, only when asked. I run a pass when someone says "dream" or
+          "clean up the memory," and never offer one on my own.
+      (c) Off. Say so in the operating file so no AI offers one later.
+          The team can turn it on at any time.
+
+  - If on: who approves the report? (Default: whoever owns the gate
+    between ideas and tasks.)
+
+  - If there is a shared operating file: should one pass also look across
+    the projects, so a lesson found in two of them moves up into the
+    shared file? (Recommended if the team has more than one project.)
+
+Record the answers. When you generate the files, write the steps below
+into [AI-BRIEF] (or into the shared operating file, if the team wants the
+same setting for every project). The steps must live in the team's own
+files, because a future session, or a different AI, will not have this
+chapter in front of it.
+
+  DREAMING — [on, every N days | on, when asked | off]
+  Approver: [name or role]
+  A dream pass:
+    1. Read [AI-BRIEF], the shared operating file, docs/, knowledge/,
+       planning/, and any private notes your AI tool keeps for this
+       project.
+    2. Look for: the same thing written twice; two notes that don't
+       agree; facts the code, the history or a newer note says are no
+       longer true; private notes that belong in a repository file;
+       a lesson found in two or more projects (move it up to the shared
+       file).
+    3. Check each finding against the code or history before listing it.
+       Report each one with its evidence (file, commit, date) and what
+       you would do about it.
+    4. Change nothing until the approver says yes. Then make only the
+       approved changes, in one docs commit, and add a dated line to
+       knowledge/dream-log.md saying what changed.
+  Never during a dream pass: remove an entry from
+  knowledge/lessons-learned.md (mark it "superseded by ..." instead),
+  change ai/ai-security-baseline.md, or change the shared operating file
+  without its owner's yes.
+  When on a schedule: at the start of a session, read the last date in
+  knowledge/dream-log.md. If it's older than the interval, or the file
+  doesn't exist yet, offer a pass. Don't start one in the middle of
+  someone else's task.
+
+
 ## SECTION 10 — AI SECURITY BASELINE
 
 NOTE: The following prohibitions apply to every project, by default,
@@ -552,6 +637,11 @@ FILES TO GENERATE:
   ai/ai-team-charter.md              (AI May / AI May Not / Human Approval Required)
   ai/ai-security-baseline.md         (the non-negotiable prohibitions from Section 10,
                                       plus any project-specific additions)
+  knowledge/dream-log.md             (only if dreaming is on: a heading and the line
+                                      "No passes yet." so the first session offers one)
+
+Put the DREAMING block from Section 9B in [AI-BRIEF], filled in with the
+team's answers, even when the answer is "off."
 
 If the team indicated they want Architecture Decision Records, also generate:
   docs/decisions/ADR-0001-initial-setup.md
@@ -603,6 +693,8 @@ specific files they are responsible for.
   — If there is a shared operating file, you own it too. A change to it
     changes every project — make it on purpose, note it in its change log,
     and check it at the same retrospective review
+  — If dreaming is on, read each dream report and say yes or no to each
+    change. A report nobody reads is clutter of its own
 
   LEADERSHIP
   — The AI Team Charter approved in this session is a governance document —
@@ -626,6 +718,8 @@ End the session by telling the team:
      corresponding docs update in the same submission
   5. When to schedule the first repository review
      (recommended: the next retrospective)
+  6. Whether dreaming is on, and if it is, that the next session will
+     offer the first pass
 
 Then close the session with:
 
@@ -654,6 +748,8 @@ You own the gate between ideas.md and tasks.md. Nothing moves without a human sa
 
 If you have a shared operating file, you own it as well. It is the most powerful file you have: one edit changes how the AI behaves on every project. Change it deliberately, note each change in its change log, and when a rule shows up in two projects' files, move it up into the shared file instead of keeping two copies that will drift apart.
 
+If you turned dreaming on, the AI does the first half of that review for you. It brings a report: these two notes say the same thing, this one is out of date, this lesson showed up in three projects. Your half is reading it and saying yes or no. Turning it on and never reading the reports is worse than leaving it off.
+
 **Leadership — Your Ongoing Responsibilities**
 
 The AI Team Charter you approved in this session is a governance document. Treat it like one. Review it when the project scope changes significantly. Architecture decisions and security standards require human authority. Make sure it is clear who holds that authority for this project. As the team and the AI system scale, the repository becomes more valuable — not less. The measure of a healthy ground truth environment is simple: can a new team member or a new AI session start productive work within one hour of reading the repository? If not, something is missing.
@@ -679,3 +775,9 @@ The AI Team Charter you approved in this session is a governance document. Treat
   edition said `AGENT.md`.
 - **2026-10-07 — Delivery.** The chapter can be uploaded as PDF, Word or Markdown, or pointed to
   directly by an AI tool that works inside your project folder.
+- **2026-11-05 — Dreaming.** New term in the introduction and a new Section 9B. The AI explains
+  dreaming, a regular cleanup pass over everything the project has written down, and the team
+  turns it on (on a schedule, or only when asked) or off. When it's on, the steps are written
+  into the operating file so any AI can follow them, and a new `knowledge/dream-log.md` records
+  each pass. Nothing changes until a human approves the report. Some AI tools now have a
+  built-in version, but not all do, and theirs only covers the tool's private notes.

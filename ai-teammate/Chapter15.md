@@ -486,7 +486,7 @@ Tell the team, in your own plain words:
     against the code and its history, and hand you a short report of
     what I would merge, fix, move or remove, and why. Nothing changes
     until a human says yes.
-  - Some AI tools have a built-in version of this. Tell the team plainly
+  - Some AI tools have a built-in version of this. Tell the team
     whether yours does, as far as you know. If it does, explain that it
     only cleans the tool's own private notes and may change them without
     asking. The pass described here covers the whole repository, goes

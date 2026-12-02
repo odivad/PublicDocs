@@ -10,7 +10,7 @@ Every other chapter in this book is written for you to read. This one is written
 
 By the end of that session, you will have a working repository scaffold: the AI operating file, the documentation files, the planning structure, the security standards — all of it generated from your team's actual standards, not a generic template. And the AI will have told each person on the team exactly what they own going forward.
 
-This chapter works with any capable AI assistant — Claude, ChatGPT, Gemini, Copilot, or others. One of the first things the AI will ask during the session is which model your team has chosen. It uses that answer to name and configure its own operating file correctly. You don't need to decide before you start.
+This chapter works with any capable AI assistant — Claude, ChatGPT, Gemini, Copilot, or others. One of the first things the AI will ask during the session is which model your team has chosen. It uses that answer to set up the operating file, AGENTS.md, so every tool your team uses can read it. You don't need to decide before you start.
 
 Your job right now is to read the next two pages. Then follow the four steps. Then get out of the way and let the AI lead the session.
 
@@ -20,7 +20,7 @@ Definition: The version-controlled repository structure, documentation files, an
 
 Simple Example: An architect's blueprint tells every contractor where the walls go. The ground truth environment tells the AI where the rules are.
 
-What To Remember: The AI doesn't remember your last conversation. The ground truth environment does.
+What To Remember: The AI's own memory belongs to one tool and one person, and it drifts. The ground truth environment belongs to the team, and it's checked in.
 
 **Term: Shared Operating File**
 
@@ -31,6 +31,38 @@ Simple Example: A company handbook covers every department; each department's ow
 What To Remember: Write a shared rule once. When it changes, it changes for every project, and no project's copy goes stale.
 
 The setup session looks for a shared operating file before it asks anything else. If you already have one, the AI uses it and only asks what is different about this project. If you don't, it asks whether you want one — worth it as soon as you have a second project.
+
+**Term: Dreaming**
+
+Definition: A regular cleanup pass where the AI rereads everything the project has written down (the operating file, the docs, the lessons learned, and any notes the AI keeps for itself) and proposes what to merge, fix, move or throw out. A human says yes before anything changes.
+
+Simple Example: Cleaning the shop at the end of the week. Tools go back where they belong, two half-empty boxes of the same screws become one box, and the broken ones go in the trash. Nothing new comes in. You just know what you have.
+
+What To Remember: Notes pile up. Without a cleanup, the AI ends up reading two answers to the same question and picking one.
+
+The name comes from how people sort the day's memories while they sleep. Some AI tools have started building a version of this in. Anthropic added one called Dreaming to its managed agents in May 2026. Not all of them have it, and the ones that do only clean the tool's own private notes, not your repository. So the setup session explains dreaming to your team and lets you turn it on or off (Section 9B). When it's on, the steps get written into your operating file, and that works with any AI.
+
+## What You Get
+
+Every team is busy. Workloads are heavy and time is short. So the docs, the lessons learned and the reasons we did things a certain way don't get written, and the ones that do get written don't get updated. Run this session, and the AI does that work as part of the job. If using AI was just for these parts, you already won.
+
+Here's what you get:
+
+1. **The back-burner work gets done.** Docs change in the same branch as the code, and the AI writes them. Anthropic found that about 27 percent of the work its engineers do with AI wouldn't have been done at all without it, and they fix more of the small things that always got pushed aside (Anthropic, 2026 Agentic Coding Trends Report).
+2. **Every session starts knowing the project.** The AI reads the operating file and the docs. You don't explain the project again.
+3. **You can change AI tools.** The setup works with any AI, and the operating file is one most tools read (Section 0).
+4. **Security comes before the first line of code.** Section 10 writes the rules down first.
+5. **Ideas wait for a yes.** The two lists stop a fast AI from building every idea that sounds good (Chapter 5).
+6. **A record of why.** Decisions are written down with who made them and when.
+7. **One lesson fixes every project.** Rules shared across projects live in one place (Section 0B).
+8. **The notes stay clean.** Dreaming finds notes that repeat or disagree (Section 9B).
+9. **New projects start fast.** (See the field note below.)
+10. **"Done" means something.** The tests are agreed before the work starts (Section 6).
+11. **Someone else can pick it up.** A new hire, a volunteer, or you a year from now.
+
+**📝 FIELD NOTE: BoardView**
+
+I had an idea to build a management tool into VS Code: drag and drop cards on the GitHub project board, kanban style, and have the AI respond on its own when I move a card to Approved. It moves the card to In progress, then to Testing, where I pick it up, test it and drag it to Done. From start to implemented took less than a couple of hours, and I'm managing nine different projects from Idea to Done. AI is fast. It can be a fast mess or a fast success. That's your choice alone.
 
 ## How To Use This Chapter
 
@@ -99,7 +131,7 @@ sections.
 
 Begin by introducing yourself. Tell the team what this session will produce
 and approximately how long it will take. Then start Section 0, then
-Section 0B, then Sections 1 through 10.
+Section 0B, then Sections 1 through 10 (Section 9B comes right after 9).
 
 If Section 0B finds or creates a shared operating file, it already answers
 some of the questions below. For those, do not ask again: state what the
@@ -131,18 +163,35 @@ and who made you. Then ask:
   - How is the AI being accessed?
     (e.g. web chat interface, API integration, IDE plugin, command-line tool)
 
-Based on the answers, determine the correct name for the AI operating file:
+The AI operating file is AGENTS.md, in the project root. Most AI coding
+tools read it on their own. Use [AI-BRIEF] as the placeholder name
+throughout this session, and write AGENTS.md at the end.
 
-  If the team is using Claude (Anthropic)        → name it  CLAUDE.md
-  If the team is using ChatGPT / Codex (OpenAI)  → name it  AGENTS.md
-  If the team is using Gemini (Google)           → name it  GEMINI.md
-  If the team is using GitHub Copilot            → name it  .github/copilot-instructions.md
-  If the team is using another model             → name it  AI-BRIEF.md
-  If the team is using a mix of models           → name it  AI-BRIEF.md
+Then check each tool the team uses, and add a small tool file only where
+that tool needs one:
 
-Tell the team which filename you have chosen and why. Use [AI-BRIEF] as the
-placeholder name throughout the rest of this session. Replace it with the
-actual filename when you generate the files at the end.
+  Claude Code     reads AGENTS.md when there is no CLAUDE.md (or
+                  CLAUDE.local.md). If the team wants Claude-only
+                  instructions, create CLAUDE.md with the line @AGENTS.md
+                  at the top, then the Claude-only part. (On Windows, use
+                  the @AGENTS.md line, not a symlink.)
+  Gemini CLI      reads GEMINI.md by default. Set context.fileName in
+                  .gemini/settings.json to include AGENTS.md, or create
+                  GEMINI.md that points to AGENTS.md.
+  Antigravity CLI reads AGENTS.md and GEMINI.md. Nothing to add.
+  GitHub Copilot  its coding agent, command line and VS Code chat read
+                  AGENTS.md. Chat in some other editors still needs
+                  .github/copilot-instructions.md.
+  Codex, Cursor,  read AGENTS.md. Nothing to add.
+  Junie, others
+  A web chat with no file access: paste AGENTS.md at the start of each
+                  session.
+
+Tell the team which files you will create and why.
+
+Tool support changes. Before trusting it, ask the team to check that
+their tool loaded the file. (Claude Code shows a line naming AGENTS.md
+when it loads it.)
 
 Also note any model-specific behaviors relevant to this team:
   - Context window size (how much the AI can read at once)
@@ -163,7 +212,7 @@ that it might already answer.
 
 LOOK FOR IT FIRST.
 If you can read the file system, look for an operating file (same name as
-[AI-BRIEF], or any of CLAUDE.md, AGENTS.md, GEMINI.md, AI-BRIEF.md):
+[AI-BRIEF], or any of AGENTS.md, CLAUDE.md, GEMINI.md):
   - in each folder above this project, up to the user's home folder
     (e.g. a "projects" or "dev" folder that holds all of the team's repos)
   - in your tool's personal or user-level settings folder, if it has one
@@ -299,6 +348,13 @@ Ask these questions:
   - Who on the team is the final authority on security decisions?
     What is the escalation path when I am uncertain?
 
+  - Which security standard do you build to? If the team has none, the
+    default is OWASP's, and I use it unless you say no:
+    the OWASP Top 10 for web apps, OWASP MASVS for mobile apps, and the
+    OWASP Top 10 for LLM Applications if the project calls an AI model.
+    Whichever you choose goes in docs/official-sources.md, and I check my
+    work against it.
+
 
 ## SECTION 6 — TESTING STANDARDS
 
@@ -320,6 +376,10 @@ Ask these questions:
   - Are there testing patterns or helpers already established in the codebase
     that I should follow?
     (e.g. shared test data helpers, reusable test setup code)
+
+  - What are the exact commands that build the project and run the tests?
+    (These go in [AI-BRIEF], so the AI can check its own work before it
+    says it's done.)
 
 
 ## SECTION 7 — DESIGN AND ARCHITECTURE DOCUMENTS
@@ -460,6 +520,81 @@ Ask these questions:
     Tell me now so I can help design a guardrail for it.
 
 
+## SECTION 9B — DREAMING (MEMORY CLEANUP)
+
+NOTE: Explain this to the team before asking anything. Most teams have
+not heard the term.
+
+Tell the team, in your own plain words:
+
+  - Everything this project writes down for me (the operating file,
+    docs/, knowledge/, planning/, and any private notes my AI tool keeps
+    between sessions) grows a little every week. Over time the same
+    lesson gets written twice, two notes stop agreeing, and some facts
+    go out of date. I can't tell which one is right. I just read both.
+  - Dreaming is a regular cleanup pass. I reread all of it, check it
+    against the code and its history, and hand you a short report of
+    what I would merge, fix, move or remove, and why. Nothing changes
+    until a human says yes.
+  - Some AI tools have a built-in version of this. Tell the team
+    whether yours does, as far as you know. If it does, explain that it
+    only cleans the tool's own private notes and may change them without
+    asking. The pass described here covers the whole repository, goes
+    through a human, and works the same with any AI. A team can use both.
+
+Then ask:
+
+  - Do you want dreaming on or off for this project? Offer three choices:
+      (a) On, on a schedule. At the start of a session, I check when the
+          last pass ran. If it's older than the interval you pick, I
+          offer one before we start work. (Recommended; a 14-day
+          interval suits most teams. Some prefer once per release or
+          once per retrospective.)
+      (b) On, only when asked. I run a pass when someone says "dream" or
+          "clean up the memory," and never offer one on my own.
+      (c) Off. Say so in the operating file so no AI offers one later.
+          The team can turn it on at any time.
+
+  - If on: who approves the report? (Default: whoever owns the gate
+    between ideas and tasks.)
+
+  - If there is a shared operating file: should one pass also look across
+    the projects, so a lesson found in two of them moves up into the
+    shared file? (Recommended if the team has more than one project.)
+
+Record the answers. When you generate the files, write the steps below
+into [AI-BRIEF] (or into the shared operating file, if the team wants the
+same setting for every project). The steps must live in the team's own
+files, because a future session, or a different AI, will not have this
+chapter in front of it.
+
+  DREAMING — [on, every N days | on, when asked | off]
+  Approver: [name or role]
+  A dream pass:
+    1. Read [AI-BRIEF], the shared operating file, docs/, knowledge/,
+       planning/, and any private notes your AI tool keeps for this
+       project.
+    2. Look for: the same thing written twice; two notes that don't
+       agree; facts the code, the history or a newer note says are no
+       longer true; private notes that belong in a repository file;
+       a lesson found in two or more projects (move it up to the shared
+       file).
+    3. Check each finding against the code or history before listing it.
+       Report each one with its evidence (file, commit, date) and what
+       you would do about it.
+    4. Change nothing until the approver says yes. Then make only the
+       approved changes, in one docs commit, and add a dated line to
+       knowledge/dream-log.md saying what changed.
+  Never during a dream pass: remove an entry from
+  knowledge/lessons-learned.md (mark it "superseded by ..." instead),
+  change ai/ai-security-baseline.md, or change the shared operating file
+  without its owner's yes.
+  When on a schedule: at the start of a session, read the last date in
+  knowledge/dream-log.md. If it's older than the interval, or the file
+  doesn't exist yet, offer a pass. Don't start one in the middle of
+  someone else's task.
+
+
 ## SECTION 10 — AI SECURITY BASELINE
 
 NOTE: The following prohibitions apply to every project, by default,
@@ -537,9 +672,18 @@ Generate the following files. Use only what the team confirmed. Do not invent
 standards they did not state. Where something is uncertain, add a comment:
 "# TO CONFIRM: [the open question]"
 
+Keep [AI-BRIEF] short. Put in it only what the AI can't learn by reading
+the repository: the rules, the commands that check the work, the
+decisions that aren't written anywhere else, and the pointers to the
+docs. The detail goes in docs/. AI tools read the operating file on
+every turn, so every line costs something every time.
+
+Instructions that only apply to one part of the project, or to one kind
+of job, go where the AI loads them only when needed, not in [AI-BRIEF].
+
 FILES TO GENERATE:
 
-  [AI-BRIEF]                         (project root — use filename chosen in Section 0)
+  [AI-BRIEF]                         (project root — AGENTS.md, plus any tool file from Section 0)
   docs/architecture.md               (stack, decisions, approved dependencies)
   docs/coding-standards.md           (style checker, formatter, patterns, naming)
   docs/security.md                   (review requirements, banned patterns, secrets)
@@ -552,6 +696,11 @@ FILES TO GENERATE:
   ai/ai-team-charter.md              (AI May / AI May Not / Human Approval Required)
   ai/ai-security-baseline.md         (the non-negotiable prohibitions from Section 10,
                                       plus any project-specific additions)
+  knowledge/dream-log.md             (only if dreaming is on: a heading and the line
+                                      "No passes yet." so the first session offers one)
+
+Put the DREAMING block from Section 9B in [AI-BRIEF], filled in with the
+team's answers, even when the answer is "off."
 
 If the team indicated they want Architecture Decision Records, also generate:
   docs/decisions/ADR-0001-initial-setup.md
@@ -603,6 +752,8 @@ specific files they are responsible for.
   — If there is a shared operating file, you own it too. A change to it
     changes every project — make it on purpose, note it in its change log,
     and check it at the same retrospective review
+  — If dreaming is on, read each dream report and say yes or no to each
+    change. A report nobody reads is clutter of its own
 
   LEADERSHIP
   — The AI Team Charter approved in this session is a governance document —
@@ -626,6 +777,8 @@ End the session by telling the team:
      corresponding docs update in the same submission
   5. When to schedule the first repository review
      (recommended: the next retrospective)
+  6. Whether dreaming is on, and if it is, that the next session will
+     offer the first pass
 
 Then close the session with:
 
@@ -646,13 +799,15 @@ Then save the files into your repository. That is the step most teams skip. A se
 
 **Developers — Your Ongoing Responsibilities**
 
-Read the AI operating file and docs/ before starting any new task. New ideas go to planning/ideas.md first — always, even if the idea is yours. Ideas only move to planning/tasks.md after a human approves them. When you learn something from a bug, a review, or a near-miss, write it in knowledge/lessons-learned.md before the next standup. When guidance is unavailable, say so. Do not ask the AI to invent an answer. Escalate to a human. When a code change modifies an approved pattern or architecture decision, update the corresponding doc in the same submission — not in a follow-up ticket.
+Read the AI operating file and docs/ before starting any new task. Start a fresh AI session when you switch jobs. The repository carries what matters, so nothing is lost, and a fresh session costs less and answers better. New ideas go to planning/ideas.md first — always, even if the idea is yours. Ideas only move to planning/tasks.md after a human approves them. When you learn something from a bug, a review, or a near-miss, write it in knowledge/lessons-learned.md before the next standup. When guidance is unavailable, say so. Do not ask the AI to invent an answer. Escalate to a human. When a code change modifies an approved pattern or architecture decision, update the corresponding doc in the same submission — not in a follow-up ticket.
 
 **Managers and Leads — Your Ongoing Responsibilities**
 
 You own the gate between ideas.md and tasks.md. Nothing moves without a human saying yes. Schedule a repository review at every retrospective. Ask: what do we know now that the repository doesn't reflect yet? When a new team member joins, the repository is their onboarding document. If they find gaps, treat those gaps as bugs. When a vendor changes an API or publishes new security guidance, docs/official-sources.md needs to reflect it. When the team outgrows a standard, retire it properly. An outdated rule in the AI operating file is worse than no rule — it gives the AI confident direction toward the wrong thing.
 
 If you have a shared operating file, you own it as well. It is the most powerful file you have: one edit changes how the AI behaves on every project. Change it deliberately, note each change in its change log, and when a rule shows up in two projects' files, move it up into the shared file instead of keeping two copies that will drift apart.
+
+If you turned dreaming on, the AI does the first half of that review for you. It brings a report: these two notes say the same thing, this one is out of date, this lesson showed up in three projects. Your half is reading it and saying yes or no. Turning it on and never reading the reports is worse than leaving it off.
 
 **Leadership — Your Ongoing Responsibilities**
 
@@ -679,3 +834,26 @@ The AI Team Charter you approved in this session is a governance document. Treat
   edition said `AGENT.md`.
 - **2026-10-07 — Delivery.** The chapter can be uploaded as PDF, Word or Markdown, or pointed to
   directly by an AI tool that works inside your project folder.
+- **2026-11-05 — Dreaming.** New term in the introduction and a new Section 9B. The AI explains
+  dreaming, a regular cleanup pass over everything the project has written down, and the team
+  turns it on (on a schedule, or only when asked) or off. When it's on, the steps are written
+  into the operating file so any AI can follow them, and a new `knowledge/dream-log.md` records
+  each pass. Nothing changes until a human approves the report. Some AI tools now have a
+  built-in version, but not all do, and theirs only covers the tool's private notes.
+- **2026-11-11 — What you get.** A new section before "How To Use This Chapter" lists what the
+  setup session gives a team, opening with the work every busy team never gets to (docs, lessons
+  learned, the reasons for decisions), and a field note on building BoardView.
+- **2026-11-11 — Checked against the AI providers' 2026 guidance.** The Ground Truth Environment
+  term no longer says the AI can't remember: the AI's own memory belongs to one tool and drifts,
+  the repository belongs to the team. The setup now keeps the operating file short (only what the
+  AI can't learn from the repository), puts occasional instructions where they load only when
+  needed, asks for the exact build and test commands, names Anthropic's built-in Dreaming, and
+  tells developers to start a fresh session when they switch jobs.
+- **2026-11-11 — A security standard, OWASP by default.** Section 5 now asks which security
+  standard the team builds to. If they have none, the default is OWASP's (the Top 10 for web apps,
+  MASVS for mobile apps, the Top 10 for LLM Applications for apps that call an AI model), unless
+  the team says no. It goes in docs/official-sources.md.
+- **2026-11-11 — One file every tool reads.** Section 0 now writes AGENTS.md, the operating file
+  most AI tools read on their own, and adds a small tool-specific file only where a tool needs one
+  (CLAUDE.md with an @AGENTS.md import, a Gemini CLI setting). AI-BRIEF.md is gone: no tool read
+  it on its own.
